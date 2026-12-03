@@ -1,0 +1,179 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Memo"><meta name="theme-color" content="#f2f2f3">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Memo</title>
+<style>
+:root{--ink:#111113;--inv:#fff;--mut:#98989f;--bg:#f2f2f3;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,textarea{-webkit-user-select:text;user-select:text}
+#app{height:100%;overflow-y:auto;padding:calc(var(--sat) + 14px) 18px calc(108px + var(--sab))}
+h1{font:700 36px/1.08 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.035em;margin:22px 0 8px}
+h2{font-size:22px;letter-spacing:-.02em;margin:6px 0 14px}h3{font-size:17px;margin:26px 2px 6px}
+.mut{color:var(--mut)}.sm{font-size:13px}.big{font:700 64px/1 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.045em}
+.card{background:#fff;border-radius:28px;padding:18px;margin:12px 0}
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:22px}
+.hero svg.w{position:absolute;right:-34px;top:-34px;width:200px;opacity:.07;fill:#fff}
+.btn{border:0;border-radius:999px;height:54px;padding:0 24px;font-weight:600;background:var(--ink);color:#fff;width:100%;transition:transform .15s}
+.btn.g{background:#fff;color:var(--ink)}.btn.w{background:#fff;color:var(--ink)}.btn.r{color:#d33}
+.btn:active,.li:active,.gr button:active,.tile:active{transform:scale(.97)}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1;min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 20px}
+.g3 div{background:#ffffff17;border-radius:18px;padding:10px 12px}.g3 b{display:block;font-size:22px}
+.ic{width:46px;height:46px;flex:none;border-radius:50%;font-size:20px;line-height:1;border:0;background:#fff}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:24px;padding:15px 18px;margin:8px 0;transition:transform .15s}
+.li .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;white-space:nowrap}.pill.o{background:#f2f2f3;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.tile{background:#fff;border-radius:26px;padding:16px;min-height:118px;display:flex;flex-direction:column;transition:transform .15s}
+.tile svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.tile b{font-size:17px;letter-spacing:-.01em}.tile span{font-size:13px;color:var(--mut)}.tile.off{opacity:.4}
+#tabs{position:fixed;left:16px;right:16px;bottom:calc(10px + var(--sab));display:flex;border-radius:34px;padding:6px;z-index:10;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid #ffffffb3;box-shadow:0 10px 34px #0000001a}
+#tabs button{flex:1;border:0;background:none;color:var(--mut);height:54px;border-radius:28px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tabs button.on{color:#fff;background:var(--ink)}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+input[type=text],input[type=search],textarea{width:100%;border:0;border-radius:20px;background:#fff;padding:14px 16px;font-size:16px;margin:4px 0 12px;resize:none;outline:none}
+label{font-size:13px;font-weight:600;margin-left:6px}
+.chips{display:flex;gap:8px;margin:0 0 8px}.chips button{border:0;border-radius:999px;padding:9px 16px;background:#fff;font-weight:600;font-size:14px}.chips .on{background:var(--ink);color:#fff}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px}.bars i{flex:1;background:var(--ink);border-radius:7px;min-height:3px}.bars i.z{opacity:.12}
+.pb{height:6px;border-radius:9px;background:#0000001a;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .4s}
+#st{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--sat) + 12px) 18px calc(18px + var(--sab))}
+.fl{flex:1;perspective:1400px;margin:16px 0;min-height:0}
+.fi{position:relative;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.fi.on{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:36px;padding:28px 28px 80px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;white-space:pre-wrap;text-align:left}
+.fa{background:#e9e9eb;font:700 34px/1.15 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.03em}
+.fb{background:var(--ink);color:#fff;transform:rotateY(180deg);font:600 26px/1.25 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.02em}
+.fa::after,.fb::after{content:"";position:absolute;right:28px;bottom:28px;width:30px;height:30px;border-radius:50%;background:var(--ink)}.fb::after{background:#fff}
+.fa::before{content:"Memo";position:absolute;left:28px;bottom:22px;font:700 34px/1 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.03em;color:#0000001f}
+.fa img{max-width:100%;max-height:42%;object-fit:contain;border-radius:18px;align-self:flex-start}.ex{font:400 16px/1.4 -apple-system,sans-serif;opacity:.6;letter-spacing:0}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gr button{border:0;border-radius:22px;background:#fff;padding:12px 2px;display:flex;flex-direction:column;align-items:center;transition:transform .15s}.gr small{color:var(--mut);font-size:11px}
+#sheet{position:fixed;inset:0;z-index:30;pointer-events:none}#sheet.on{pointer-events:auto}
+.bd{position:absolute;inset:0;background:#0000004d;opacity:0;transition:.3s}.on .bd{opacity:1}
+.pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:rgba(247,247,248,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-radius:34px 34px 0 0;padding:10px 18px calc(24px + var(--sab));transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.on .pn{transform:none}
+.hd{width:40px;height:5px;border-radius:9px;background:#00000026;margin:0 auto 14px}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 10px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50}
+.pv{width:100%;max-height:160px;object-fit:contain;border-radius:16px;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div><nav id="tabs"></nav><div id="st" hidden></div><div id="sheet"></div><input type="file" id="fi" hidden>
+<script>
+const $=(s,e=document)=>e.querySelector(s),DAY=864e5,SP='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z';
+const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return +d},prev=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return +x};
+let _u=0;const uid=()=>Date.now().toString(36)+(_u++).toString(36)+Math.random().toString(36).slice(2,5);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const logo=s=>`<img src="logo.png" width="${s}" height="${Math.round(s*240/232)}" alt="Memo" style="display:block">`;
+let OFF=0;async function chkOff(){try{for(const k of await caches.keys()){if(!k.startsWith('memo-'))continue;const c=await caches.open(k);if(await c.match('index.html')&&await c.match('logo.png')&&await c.match('manifest.webmanifest'))OFF=1}}catch(e){}if(V.t=='stats')render()}
+let db,S={decks:[],cards:[],logs:[]},V={t:'home'},Q=null,ED={},FAV=0;
+/* ---------- IndexedDB ---------- */
+const store=(n,m)=>db.transaction(n,m).objectStore(n);
+const save=(n,v)=>new Promise(r=>{const q=store(n,'readwrite').put(v);q.onsuccess=()=>r(q.result)});
+const rm=(n,k)=>new Promise(r=>{store(n,'readwrite').delete(k).onsuccess=r});
+const clr=n=>new Promise(r=>{store(n,'readwrite').clear().onsuccess=r});
+const all=n=>new Promise(r=>{store(n).getAll().onsuccess=e=>r(e.target.result)});
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('memo',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('decks',{keyPath:'id'});d.createObjectStore('cards',{keyPath:'id'});d.createObjectStore('logs',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+/* ---------- Domínio ---------- */
+const mkCard=(deck,q,a,e='')=>({id:uid(),deck,q,a,e,img:'',fav:0,due:0,ivl:0,ease:2.5,reps:0,lapses:0,seen:0,created:Date.now()});
+const mkDeck=(name,subj)=>{const d={id:uid(),name,subj:subj||'Geral',created:Date.now()};S.decks.push(d);save('decks',d);return d};
+function sched(c,g){let e=c.ease||2.5,i=c.ivl||0,r=c.reps||0,l=c.lapses||0,due;
+ if(g==0){e=Math.max(1.3,e-.2);i=0;r=0;l++;due=Date.now()+6e5}
+ else{if(g==1){i=Math.max(1,Math.round(i*1.2));e=Math.max(1.3,e-.15)}else if(g==2)i=r==0?1:r==1?3:Math.round(i*e);else{i=r==0?4:Math.round(Math.max(i,1)*e*1.3);e+=.15}
+  r++;due=sod()+i*DAY}
+ return{ease:e,ivl:i,reps:r,lapses:l,due,seen:1,last:Date.now()}}
+const lab=n=>n.ivl==0?'10min':n.ivl>=365?Math.round(n.ivl/365)+'a':n.ivl>=30?Math.round(n.ivl/30)+'m':n.ivl+'d';
+const isLate=c=>c.seen&&c.due<sod(),isDue=c=>c.seen&&c.due<=Date.now();
+function counts(deck){const o={n:0,d:0,l:0,t:0};for(const c of S.cards){if(deck&&c.deck!==deck)continue;o.t++;if(!c.seen)o.n++;else if(isDue(c)){o.d++;if(isLate(c))o.l++}}o.n=Math.min(o.n,20);return o}
+function queue(deck){const cs=S.cards.filter(c=>!deck||c.deck===deck);return[...cs.filter(isDue).sort((a,b)=>a.due-b.due),...cs.filter(c=>!c.seen).slice(0,20)]}
+function streak(){const s=new Set(S.logs.map(l=>{const d=new Date(l.t);d.setHours(0,0,0,0);return +d}));let d=sod(),n=0;if(!s.has(d))d=prev(d);while(s.has(d)){n++;d=prev(d)}return n}
+const status=c=>!c.seen?'Novo':isLate(c)?'Atrasado':isDue(c)?'Pendente':'em '+Math.max(1,Math.ceil((c.due-Date.now())/DAY))+'d';
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
+/* ---------- Telas ---------- */
+const deckRow=d=>{const k=counts(d.id);return`<div class="li" data-a="deck" data-x="${d.id}"><div class="sp"><div class="t">${esc(d.name)}</div><div class="sm mut">${k.t} ${k.t==1?"cartão":"cartões"}</div></div>${k.d+k.n?`<span class="pill">${k.d+k.n}</span>`:'<span class="pill o">em dia</span>'}</div>`};
+const cardRow=c=>{const d=S.decks.find(x=>x.id===c.deck);return`<div class="li" data-a="editCard" data-x="${c.id}"><div class="sp"><div class="t">${esc(c.q.split('\n')[0]||'(imagem)')}</div><div class="sm mut">${esc(d?d.name:'')}</div></div>${c.fav?'★':''}<span class="pill ${status(c)=='Atrasado'||status(c)=='Pendente'||status(c)=='Novo'?'':'o'}">${status(c)}</span></div>`};
+const tile=(a,p,t,s,x='',off=0)=>`<div class="tile${off?' off':''}" data-a="${a}" data-x="${x}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg><b>${t}</b><span>${s}</span></div>`;
+const IC={play:'M8 5l11 7-11 7z',plus:'M12 5v14M5 12h14',csv:'M12 4v11M7 11l5 5 5-5M5 20h14',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',doc:'M6 3h12v18H6zM9 9h6M9 13h6'};
+function home(){const k=counts(),tot=k.d+k.n,today=S.logs.filter(l=>l.t>=sod()).length,h=new Date().getHours(),g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',st=streak();
+ const head=`<div class="row">${logo(42)}<div class="sp"></div>${st?`<span class="pill">${st} ${st==1?'dia':'dias'} seguidos</span>`:''}</div><h1>${g}.<br><span class="mut">Vamos revisar?</span></h1>`;
+ if(!S.decks.length)return head+`<div class="grid">${tile('impCSV',IC.csv,'Importar CSV','Gerar baralhos')}${tile('newDeck',IC.plus,'Novo baralho','Do zero')}${tile('sample',IC.doc,'Exemplo','Conhecer o app')}</div>`;
+ return head+`<div class="sm" style="margin-top:20px">Progresso de hoje: <b>${today}</b> <span class="mut">/ ${today+tot} cartões</span></div><div class="pb" style="margin:8px 0 16px"><i style="width:${today+tot?today/(today+tot)*100:0}%"></i></div>
+ <div class="card hero"><svg class="w" viewBox="0 0 24 24"><path d="${SP}"/></svg><div class="sm" style="opacity:.6">Para estudar hoje</div><div class="big">${tot}</div><div class="g3"><div><b>${k.d}</b><span class="sm">pendentes</span></div><div><b>${k.l}</b><span class="sm">atrasados</span></div><div><b>${k.n}</b><span class="sm">novos</span></div></div><button class="btn w" data-a="study" ${tot?'':'disabled style="opacity:.5"'}>Estudar agora</button></div>
+ <div class="grid">${tile('study',IC.play,'Estudar',tot+' pendentes','',!tot)}${tile('newDeck',IC.plus,'Novo baralho','Criar')}${tile('impCSV',IC.csv,'Importar CSV','Gerar baralhos')}${tile('go',IC.find,'Buscar','Nos cartões','search')}</div>
+ <h3>Baralhos</h3>${S.decks.map(deckRow).join('')}`}
+function lib(){const subs=[...new Set(S.decks.map(d=>d.subj))].sort();return`<div class="row"><h1 class="sp">Baralhos</h1><button class="ic" data-a="newDeck">+</button></div><button class="btn g" data-a="impCSV" style="margin:8px 0 4px">Importar CSV</button>${subs.map(s=>`<h3>${esc(s)}</h3>${S.decks.filter(d=>d.subj==s).map(deckRow).join('')}`).join('')||'<p class="mut">Nenhum baralho ainda.</p>'}`}
+function deckV(){const d=S.decks.find(x=>x.id==V.id);if(!d){V={t:'lib'};return lib()}const k=counts(d.id),cs=S.cards.filter(c=>c.deck==d.id);
+ return`<div class="row"><button class="ic" data-a="go" data-x="lib">‹</button><div class="sp"></div><button class="ic" data-a="impCSV" title="Importar CSV">⤓</button><button class="ic" data-a="editDeck" data-x="${d.id}">⋯</button></div><h1>${esc(d.name)}</h1><div class="mut">${esc(d.subj)} · ${k.t} cartões · ${k.d} pendentes · ${k.n} novos</div><br><div class="g2"><button class="btn" data-a="study" data-x="${d.id}" ${k.d+k.n?'':'disabled style="opacity:.5"'}>Estudar</button><button class="btn g" data-a="newCard" data-x="${d.id}">+ Cartão</button></div><br>${cs.map(cardRow).join('')||'<p class="mut">Sem cartões. Toque em “+ Cartão” ou importe um CSV.</p>'}`}
+function search(){return`<h1>Buscar</h1><input type="search" id="s" placeholder="Pergunta, resposta ou explicação" value="${esc(V.q||'')}"><div class="chips"><button data-a="favf" class="${FAV?'':'on'}" data-x="0">Todos</button><button data-a="favf" data-x="1" class="${FAV?'on':''}">★ Favoritos</button></div><div id="res">${res()}</div>`}
+function res(){const q=(V.q||'').toLowerCase().trim(),r=S.cards.filter(c=>(!FAV||c.fav)&&(!q||[c.q,c.a,c.e].some(x=>(x||'').toLowerCase().includes(q)))).slice(0,80);return r.map(cardRow).join('')||'<p class="mut">Nada encontrado.</p>'}
+function stats(){const L=S.logs,days=[];for(let i=13,d=sod();i>=0;i--,d=prev(d))days[i]=[d,0];L.forEach(l=>{const x=days.find(y=>l.t>=y[0]&&l.t<y[0]+DAY+36e5&&l.t<(days[days.indexOf(y)+1]?days[days.indexOf(y)+1][0]:1e15));if(x)x[1]++});
+ const mx=Math.max(1,...days.map(x=>x[1])),m30=L.filter(l=>l.t>Date.now()-30*DAY),ret=m30.length?Math.round(m30.filter(l=>l.g>0).length/m30.length*100)+'%':'–';
+ const nw=S.cards.filter(c=>!c.seen).length,ma=S.cards.filter(c=>c.ivl>=21).length,ln=S.cards.length-nw-ma;
+ return`<h1>Progresso</h1><div class="g2"><div class="card" style="margin:12px 0 0"><div class="big" style="font-size:36px">${L.length}</div><div class="sm mut">revisões no total</div></div><div class="card" style="margin:12px 0 0"><div class="big" style="font-size:36px">${ret}</div><div class="sm mut">acertos em 30 dias</div></div></div>
+ <div class="card"><b>Últimos 14 dias</b><br><br><div class="bars">${days.map(x=>`<i class="${x[1]?'':'z'}" style="height:${x[1]/mx*100}%" title="${x[1]}"></i>`).join('')}</div></div>
+ <div class="card"><b>Seus cartões</b><br><br>${[['Novos',nw],['Aprendendo',ln],['Maduros (≥21 dias)',ma]].map(([n,v])=>`<div class="sm row" style="margin-top:8px"><span style="width:130px">${n} <b>${v}</b></span><div class="pb sp"><i style="width:${S.cards.length?v/S.cards.length*100:0}%"></i></div></div>`).join('')}</div>
+ <h3>Histórico recente</h3>${L.slice(-8).reverse().map(l=>{const c=S.cards.find(x=>x.id==l.card);return`<div class="li"><div class="sp t">${esc(c?c.q.split('\n')[0]:'(removido)')}</div><span class="pill o">${['Errei','Difícil','Bom','Fácil'][l.g]}</span></div>`}).join('')||'<p class="mut">Sem revisões ainda.</p>'}
+ <h3>Modo offline</h3><div class="li"><div class="sp"><div class="t">${OFF?'Pronto':'Preparando…'}</div><div class="sm mut">${OFF?'O app e seus dados funcionam sem internet.':'Abra o app uma vez com internet e aguarde alguns segundos.'}</div></div><span class="pill ${OFF?'':'o'}">${OFF?'OK':'…'}</span></div><h3>Backup</h3><div class="g2"><button class="btn g" data-a="expJSON">Exportar</button><button class="btn g" data-a="impJSON">Importar</button></div><p class="sm mut">O backup é um arquivo JSON com tudo (baralhos, cartões, imagens e histórico). Exporte de vez em quando e guarde no app Arquivos.</p>`}
+const TABS=[['home','Hoje','M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['lib','Baralhos','M4 8h16v12H4zM7 4h10'],['search','Buscar','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'],['stats','Progresso','M5 20V10M12 20V4M19 20v-7']];
+function render(){const a=$('#app'),y=a.scrollTop;a.innerHTML={home,lib,deck:deckV,search,stats}[V.t==='deck'?'deck':V.t]();
+ $('#tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-a="go" data-x="${k}" class="${(V.t==k||(V.t=='deck'&&k=='lib'))?'on':''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${n}</button>`).join('');a.scrollTop=y;
+ const s=$('#s');if(s)s.oninput=()=>{V.q=s.value;$('#res').innerHTML=res()}}
+/* ---------- Estudo ---------- */
+function stHTML(){const st=$('#st');st.hidden=!Q;$('#tabs').style.display=Q?'none':'';if(!Q)return;
+ if(Q.i>=Q.q.length){st.innerHTML=`<div class="sp" style="display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px">${logo(64)}<h1>Sessão concluída</h1><div class="mut">${Q.done} cartões revisados</div></div><button class="btn" data-a="quit">Voltar</button>`;return}
+ const c=Q.q[Q.i];st.innerHTML=`<div class="row"><button class="ic" data-a="quit">✕</button><div class="pb sp"><i style="width:${Q.done/Q.tot*100}%"></i></div><button class="ic" id="fv" data-a="fav" data-x="${c.id}">${c.fav?'★':'☆'}</button></div>
+ <div class="fl" data-a="flip"><div class="fi"><div class="fa">${c.img?`<img src="${c.img}">`:''}<div>${esc(c.q)}</div></div><div class="fb"><div>${esc(c.a)}</div>${c.e?`<div class="ex">${esc(c.e)}</div>`:''}</div></div></div>
+ <div id="sh"><button class="btn" data-a="flip">Mostrar resposta</button></div><div id="gb" class="gr" hidden>${[0,1,2,3].map(g=>`<button data-a="rate" data-x="${g}"><b>${['Errei','Difícil','Bom','Fácil'][g]}</b><small>${lab(sched(c,g))}</small></button>`).join('')}</div>`}
+/* ---------- Formulários ---------- */
+const sheet=h=>{$('#sheet').innerHTML=`<div class="bd" data-a="closeSheet"></div><div class="pn"><div class="hd"></div>${h}</div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#sheet').classList.add('on')))};
+const closeSheet=()=>{$('#sheet').classList.remove('on');setTimeout(()=>$('#sheet').innerHTML='',350)};
+const pick=(acc,fn)=>{const i=$('#fi');i.accept=acc;i.value='';i.onchange=()=>i.files[0]&&fn(i.files[0]);i.click()};
+const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);r(cv.toDataURL('image/jpeg',.8))};im.src=u});
+function cardSheet(id,deck){const c=S.cards.find(x=>x.id==id)||{};ED={id,deck:c.deck||deck,img:c.img||'',fav:c.fav||0};
+ sheet(`<h2>${id?'Editar cartão':'Novo cartão'}</h2><label>Pergunta</label><textarea id="fq" rows="3">${esc(c.q)}</textarea><label>Resposta</label><textarea id="fa" rows="3">${esc(c.a)}</textarea><label>Explicação (opcional)</label><textarea id="fe" rows="3">${esc(c.e)}</textarea><div id="pv">${ED.img?`<img class="pv" src="${ED.img}">`:''}</div><div class="g2"><button class="btn g" data-a="pickImg">${ED.img?'Trocar imagem':'Adicionar imagem'}</button><button class="btn g" id="ff" data-a="favS">${ED.fav?'★ Favorito':'☆ Favoritar'}</button></div><br><button class="btn" data-a="saveCard">Salvar</button>${id?'<br><br><button class="btn g r" data-a="delCard">Excluir cartão</button>':''}`)}
+function deckSheet(id){const d=S.decks.find(x=>x.id==id)||{};ED={id};sheet(`<h2>${id?'Editar baralho':'Novo baralho'}</h2><label>Nome</label><input type="text" id="dn" value="${esc(d.name)}"><label>Matéria / categoria</label><input type="text" id="ds" list="sl" value="${esc(d.subj)}" placeholder="Ex.: AWS, Redes…"><datalist id="sl">${[...new Set(S.decks.map(x=>x.subj))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist><button class="btn" data-a="saveDeck">Salvar</button>${id?'<br><br><button class="btn g r" data-a="delDeck">Excluir baralho e cartões</button>':''}`)}
+/* ---------- CSV e backup ---------- */
+function csv(t){t=t.replace(/^\uFEFF/,'');const l=t.split('\n')[0],d=[';','\t',','].map(x=>[x,l.split(x).length]).sort((a,b)=>b[1]-a[1])[0][0],R=[];let r=[],f='',q=0;
+ const end=()=>{r.push(f);f='';if(r.some(x=>x.trim()))R.push(r);r=[]};
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=c}else if(c=='"')q=1;else if(c==d){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;end()}else f+=c}end();return R}
+async function readText(f){const b=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(b);return t}
+function parseCards(t){t=t.replace(/^sep=.\r?\n/,'');const R=csv(t);if(!R.length)return{list:[]};const H=R[0].map(x=>x.trim().toLowerCase()),hdr=H.some(x=>/^(pergunta|question|frente|baralho|deck|resposta|answer|verso)$/.test(x)),ix=(re,d)=>hdr?H.findIndex(x=>re.test(x)):d,cb=ix(/^(baralho|deck)$/,-1),cq=ix(/^(pergunta|question|frente)$/,0),ca=ix(/^(resposta|answer|verso)$/,1),ce=ix(/^(expl)/,2);
+ return{list:(hdr?R.slice(1):R).map(r=>({deck:cb>=0?(r[cb]||'').trim():'',q:(r[cq]||'').trim(),a:(r[ca]||'').trim(),e:(r[ce]||'').trim()})).filter(x=>x.q&&x.a)}}
+function csvSheet(){const d=V.t=='deck'?S.decks.find(x=>x.id==V.id):null;ED={deck:d&&d.id};
+ sheet(`<h2>Importar CSV</h2><p class="sm mut">Colunas: <b>baralho; pergunta; resposta; explicação</b>, ou só <b>pergunta; resposta</b>. Vírgula, ponto e vírgula e tab funcionam. Se houver coluna “baralho”, cada baralho é criado automaticamente.</p><button class="btn g" data-a="csvFile">Escolher arquivo</button><br><br><label>…ou cole o conteúdo aqui</label><textarea id="ct" rows="5" placeholder="pergunta;resposta"></textarea>${d?`<p class="sm">Os cartões serão adicionados a <b>${esc(d.name)}</b>.</p>`:`<label>Nome do baralho (se não houver coluna “baralho”)</label><input type="text" id="cn"><label>Matéria</label><input type="text" id="cs" placeholder="Ex.: AWS">`}<div id="cp" class="sm mut" style="margin:0 6px 12px"></div><button class="btn" data-a="csvGo">Importar</button>`);$('#ct').oninput=csvPrev}
+function csvPrev(){const p=parseCards($('#ct').value),ds=new Set(p.list.map(x=>x.deck).filter(Boolean));$('#cp').textContent=p.list.length?`${p.list.length} cartões encontrados${ds.size?' em '+ds.size+' baralho(s)':''}.`:'Nenhum cartão encontrado ainda.'}
+function csvGo(){const p=parseCards($('#ct').value);if(!p.list.length)return toast('Nenhum cartão encontrado');const by={},cn=$('#cn'),subj=$('#cs')?$('#cs').value.trim():'';let def=ED.deck?S.decks.find(d=>d.id==ED.deck):null;
+ const get=(nm,s)=>by[nm]||(by[nm]=S.decks.find(d=>d.name==nm)||mkDeck(nm,s||'Importados'));
+ for(const x of p.list){const d=x.deck?get(x.deck,subj):def||(def=get((cn&&cn.value.trim())||'Importado '+new Date().toLocaleDateString('pt-BR'),subj));const c=mkCard(d.id,x.q,x.a,x.e);S.cards.push(c);save('cards',c)}
+ closeSheet();toast(p.list.length+' cartões importados');render()}
+async function expJSON(){const f=new File([JSON.stringify({v:1,t:Date.now(),decks:S.decks,cards:S.cards,logs:S.logs})],`memo-backup-${new Date().toISOString().slice(0,10)}.json`,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
+async function impJSON(f){let j;try{j=JSON.parse(await f.text());if(!Array.isArray(j.cards)||!Array.isArray(j.decks))throw 0}catch{return toast('Arquivo de backup inválido')}
+ if(!confirm(`Substituir TODOS os dados atuais por este backup (${j.decks.length} baralhos, ${j.cards.length} cartões)?`))return;
+ for(const n of['decks','cards','logs'])await clr(n);for(const n of['decks','cards','logs'])for(const v of j[n]||[])await save(n,v);await load();toast('Backup restaurado');render()}
+/* ---------- Ações ---------- */
+const A={
+ go(x){V={t:x};render();$('#app').scrollTop=0},deck(x){V={t:'deck',id:x};render();$('#app').scrollTop=0},favf(x){FAV=+x;render()},
+ study(x){const q=queue(x);if(!q.length)return toast('Nada pendente');Q={q,i:0,done:0,tot:q.length,flip:0};stHTML()},
+ flip(){if(Q.flip)return;Q.flip=1;$('.fi').classList.add('on');$('#sh').hidden=1;$('#gb').hidden=0},
+ async rate(g){g=+g;const c=Q.q[Q.i];Object.assign(c,sched(c,g));save('cards',c);const l={t:Date.now(),card:c.id,deck:c.deck,g};l.id=await save('logs',l);S.logs.push(l);
+  if(g==0)Q.q.push(c);else Q.done++;Q.i++;Q.flip=0;stHTML()},
+ fav(x){const c=S.cards.find(y=>y.id==x);c.fav=c.fav?0:1;save('cards',c);$('#fv').textContent=c.fav?'★':'☆'},
+ quit(){Q=null;stHTML();render()},closeSheet,
+ newDeck(){deckSheet()},editDeck(x){deckSheet(x)},sample(){const d=mkDeck('Exemplo: Boas-vindas','Exemplo');[['O que o Memo usa para agendar revisões?','Repetição espaçada.','Cartões que você acerta voltam cada vez mais tarde; os que erra voltam logo.'],['Funciona sem internet?','Sim.','Tudo fica salvo no aparelho (IndexedDB).'],['Como faço backup?','Aba Progresso → Exportar.','Guarde o arquivo JSON no app Arquivos.']].forEach(([q,a,e])=>{const c=mkCard(d.id,q,a,e);S.cards.push(c);save('cards',c)});render()},
+ saveDeck(){const n=$('#dn').value.trim();if(!n)return toast('Dê um nome');if(ED.id){const d=S.decks.find(x=>x.id==ED.id);d.name=n;d.subj=$('#ds').value.trim()||'Geral';save('decks',d)}else{const d=mkDeck(n,$('#ds').value.trim());V={t:'deck',id:d.id}}closeSheet();render()},
+ async delDeck(){if(!confirm('Excluir este baralho e todos os seus cartões?'))return;for(const c of S.cards.filter(c=>c.deck==ED.id))await rm('cards',c.id);S.cards=S.cards.filter(c=>c.deck!=ED.id);S.decks=S.decks.filter(d=>d.id!=ED.id);await rm('decks',ED.id);V={t:'lib'};closeSheet();render()},
+ newCard(x){cardSheet(null,x)},editCard(x){cardSheet(x)},
+ favS(){ED.fav=ED.fav?0:1;$('#ff').textContent=ED.fav?'★ Favorito':'☆ Favoritar'},
+ pickImg(){pick('image/*',async f=>{ED.img=await shrink(f);$('#pv').innerHTML=`<img class="pv" src="${ED.img}">`})},
+ saveCard(){const q=$('#fq').value.trim(),a=$('#fa').value.trim();if(!q&&!ED.img||!a)return toast('Preencha pergunta e resposta');
+  let c=S.cards.find(x=>x.id==ED.id);if(!c){c=mkCard(ED.deck,'','');S.cards.push(c)}Object.assign(c,{q,a,e:$('#fe').value.trim(),img:ED.img,fav:ED.fav});save('cards',c);closeSheet();render()},
+ async delCard(){if(!confirm('Excluir este cartão?'))return;S.cards=S.cards.filter(c=>c.id!=ED.id);await rm('cards',ED.id);closeSheet();render()},
+ impCSV:csvSheet,csvGo,csvFile(){pick('',async f=>{$('#ct').value=await readText(f);const c=$('#cn');if(c&&!c.value)c.value=f.name.replace(/\.\w+$/,'');csvPrev()})},expJSON,impJSON(){pick('.json,application/json',impJSON)}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.x)});
+async function load(){[S.decks,S.cards,S.logs]=await Promise.all([all('decks'),all('cards'),all('logs')])}
+(async()=>{try{db=await openDB();await load();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){document.body.innerHTML='<p style="padding:30px">Não foi possível abrir o armazenamento local.</p>';return}
+ render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');chkOff();if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>setTimeout(chkOff,1500))})();
+</script></body></html>
