@@ -112,8 +112,4 @@ Microsoft Fabric;O que é o OneLake?;O data lake único e unificado do Fabric.;F
     └── hoje.png, baralho.png, pergunta.png, resposta.png
 ```
 
-## Sobre
-
-Criado por **Isabela Costa Machado**, estagiária em dados e entusiasta de Engenharia de Dados.
-
 <sub>O Memo é um projeto de portfólio e de uso pessoal.</sub>
